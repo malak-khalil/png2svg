@@ -186,8 +186,8 @@ The tests cover image loading, hexagon generation, color sampling, SVG conversio
 
 Current results:
 
-- 24 passing tests.
-- 92.55% code coverage.
+- 27 passing tests.
+- 93.48% code coverage.
 
 A minimum coverage of 90% is configured in pyproject.toml.
 

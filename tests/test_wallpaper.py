@@ -66,7 +66,7 @@ def test_conversion_rejects_invalid_radius(tmp_path):
 
     Image.new("RGB", (20, 20)).save(input_path)
 
-    with pytest.raises(ValueError, match="radius must be positive"):
+    with pytest.raises(ValueError, match="radius must be finite and positive"):
         convert_png_to_svg(input_path, output_path, radius=0)
 
     assert not output_path.exists()
@@ -84,3 +84,16 @@ def test_conversion_handles_small_image(tmp_path):
     polygons = tree.findall(".//{*}polygon")
 
     assert len(polygons) > 0
+
+
+@pytest.mark.parametrize(
+    "radius",
+    [float("nan"), float("inf"), float("-inf")],
+)
+def test_conversion_rejects_non_finite_radius(tmp_path, radius):
+    with pytest.raises(ValueError):
+        convert_png_to_svg(
+            tmp_path / "input.png",
+            tmp_path / "output.svg",
+            radius=radius,
+        )
