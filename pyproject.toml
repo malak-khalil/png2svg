@@ -1,7 +1,7 @@
 [project]
 name = "png2svg"
 version = "0.1.0"
-description = "Add your description here"
+description = "Convert PNG images into hexagonal SVG wallpapers using RGB color averaging."
 readme = "README.md"
 authors = [
     { name = "malak khalil", email = "malak.khalil@lau.edu" }
