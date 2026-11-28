@@ -11,7 +11,7 @@ def generate_hexagon(
     points = []
 
     for i in range(6):
-        angle = math.radians(60 * i)
+        angle = math.radians(60 * i + 30)
         px = x + radius * math.cos(angle)
         py = y + radius * math.sin(angle)
         points.append(f"{px:.2f},{py:.2f}")
