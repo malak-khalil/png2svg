@@ -1,6 +1,8 @@
+import xml.etree.ElementTree as ET
+
 import pytest
 from PIL import Image
-import xml.etree.ElementTree as ET
+
 from png2svg.cli import main
 
 
