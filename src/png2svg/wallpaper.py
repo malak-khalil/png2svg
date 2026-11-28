@@ -1,4 +1,4 @@
-from math import sqrt
+from math import isfinite, sqrt
 from pathlib import Path
 
 from png2svg.hexagon import generate_hexagon
@@ -12,8 +12,8 @@ def convert_png_to_svg(
     radius: float = 5,
 ) -> None:
     """Convert a PNG image into an SVG wallpaper of colored hexagons."""
-    if radius <= 0:
-        raise ValueError("Hexagon radius must be positive")
+    if not isfinite(radius) or radius <= 0:
+        raise ValueError("Hexagon radius must be finite and positive")
 
     image = load_image(input_path)
     width, height = image.size
