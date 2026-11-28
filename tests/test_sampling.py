@@ -1,3 +1,4 @@
+import pytest
 from PIL import Image
 
 from png2svg.sampling import sample_hexagon_color
@@ -34,3 +35,24 @@ def test_hexagon_near_image_boundary():
     result = sample_hexagon_color(image, 0, 0, 8)
 
     assert result == (0, 255, 0)
+
+
+def test_sampling_rejects_invalid_radius():
+    image = Image.new("RGB", (20, 20))
+
+    with pytest.raises(ValueError, match="radius must be positive"):
+        sample_hexagon_color(image, 10, 10, 0)
+
+
+def test_sampling_rejects_non_rgb_image():
+    image = Image.new("L", (20, 20))
+
+    with pytest.raises(ValueError, match="RGB mode"):
+        sample_hexagon_color(image, 10, 10, 5)
+
+
+def test_sampling_rejects_empty_hexagon():
+    image = Image.new("RGB", (20, 20))
+
+    with pytest.raises(ValueError, match="No image pixels"):
+        sample_hexagon_color(image, 100, 100, 5)

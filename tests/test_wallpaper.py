@@ -1,5 +1,6 @@
 import xml.etree.ElementTree as ET
 
+import pytest
 from PIL import Image
 
 from png2svg.wallpaper import convert_png_to_svg
@@ -57,3 +58,29 @@ def test_conversion_uses_image_colors(tmp_path):
         polygon.attrib["fill"].lower() in ("#ff0000", "rgb(255,0,0)")
         for polygon in polygons
     )
+
+
+def test_conversion_rejects_invalid_radius(tmp_path):
+    input_path = tmp_path / "input.png"
+    output_path = tmp_path / "output.svg"
+
+    Image.new("RGB", (20, 20)).save(input_path)
+
+    with pytest.raises(ValueError, match="radius must be positive"):
+        convert_png_to_svg(input_path, output_path, radius=0)
+
+    assert not output_path.exists()
+
+
+def test_conversion_handles_small_image(tmp_path):
+    input_path = tmp_path / "input.png"
+    output_path = tmp_path / "output.svg"
+
+    Image.new("RGB", (1, 1), (255, 0, 0)).save(input_path)
+
+    convert_png_to_svg(input_path, output_path, radius=5)
+
+    tree = ET.parse(output_path)
+    polygons = tree.findall(".//{*}polygon")
+
+    assert len(polygons) > 0
