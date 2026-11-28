@@ -90,7 +90,7 @@ def _(mo, svg_data):
     mo.vstack(
         [
             mo.md("## Generated SVG wallpaper"),
-            mo.image(src=svg_data, width=400),
+            mo.Html(svg_data.decode("utf-8")),
             mo.download(
                 data=svg_data,
                 filename="wallpaper.svg",
